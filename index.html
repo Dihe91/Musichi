@@ -345,6 +345,10 @@ function step(d){if(!queue.length)return;if(d<0&&au.currentTime>3){au.currentTim
 function toggle(){if(!cur()){if(tracks.length)start(sorted().map(t=>t.id),0);else pickFiles();return}au.paused?au.play().catch(()=>{}):au.pause()}
 let wl=null;async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!on&&wl){await wl.release();wl=null}}catch(e){wl=null}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!au.paused)wake(true)});
+// quand l'app est fermée depuis le sélecteur d'apps : on coupe le son et on retire le lecteur de la Dynamic Island
+function shutdown(){try{[A,B].forEach(a=>{a.pause();a.removeAttribute('src');a.load()});if('mediaSession' in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(e){}}
+addEventListener('pagehide',e=>{if(!e.persisted)shutdown()});
+addEventListener('beforeunload',shutdown);
 function playUI(){const p=!au.paused;$('bPlay').classList.toggle('on',p);$('bPlay').setAttribute('aria-label',p?'Pause':'Lecture');$('lst').classList.toggle('paused',!p);if(p){loop();wake(true)}else wake(false)}
 L('play',playUI);L('pause',playUI);
 let endedFor=null;
