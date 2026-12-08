@@ -149,8 +149,8 @@ def frame(t):
     elif t < 15.6:
         lt = t - 12.0; bg = glow('c2'); k = eio((t - 13.25) / .5)
         bg = Image.blend(glow('c1'), glow('c2'), k) if t < 13.75 else glow('c2')
-        a_s, b_s = scr('p1'), scr('p2'); comp = Image.new('RGB', (SW, SH))
-        off = int(SW * k); comp.paste(a_s, (-off, 0)); comp.paste(b_s, (SW - off, 0))
+        k0 = eio((t - 12.95) / .35)
+        comp = Image.blend(Image.blend(scr('p1'), scr('p1_swipe'), k0), scr('p2'), k)
         im = place_phone(bg, comp, cy=1210)
         if 12.8 < t < 13.9:
             q = eio((t - 12.95) / .7); fx = W / 2 + 150 - 300 * q; im = finger(im, fx, 1210 - 360, win(t, 12.8, 13.9, .15, .2))
