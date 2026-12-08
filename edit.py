@@ -128,9 +128,9 @@ def phone_scene(t, t0, name, cover, rot=0., sc=1.):
     bg = zoom(aura(cover), 1.05 + .03 * math.sin(t))
     ph = phone(name)
     s = (.82 + .18 * back(clamp(lt / .3))) * sc * (1 + .025 * lt)
-    p2 = ph.resize((int(ph.width * s * .82), int(ph.height * s * .82)), Image.BICUBIC)
+    p2 = ph.resize((int(ph.width * s * .74), int(ph.height * s * .74)), Image.BICUBIC)
     if rot: p2 = p2.rotate(rot * (1 - ease(clamp(lt / .4))) + rot * .15, Image.BICUBIC, expand=True)
-    b = bg.convert('RGBA'); b.alpha_composite(p2, (int(W / 2 - p2.width / 2), int(H * .56 - p2.height / 2)))
+    b = bg.convert('RGBA'); b.alpha_composite(p2, (int(W / 2 - p2.width / 2), int(H * .615 - p2.height / 2)))
     return b.convert('RGB')
 
 # ---------- timeline ----------
