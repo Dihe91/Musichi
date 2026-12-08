@@ -343,7 +343,7 @@ function nowChanged(t,dir){env=t.env||null;peaks=null;mixing=false;renderNow(dir
   if('mediaSession' in navigator){try{const c=cover(t);navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:t.album,artwork:c?[{src:c,sizes:'512x512'}]:[]})}catch(e){}}}
 function step(d){if(!queue.length)return;if(d<0&&au.currentTime>3){au.currentTime=0;return}let n=qi+d;if(n>=queue.length){if(repeat===1)n=0;else{au.pause();au.currentTime=0;return}}if(n<0)n=repeat===1?queue.length-1:0;qi=n;load(true,d)}
 function toggle(){if(!cur()){if(tracks.length)start(sorted().map(t=>t.id),0);else pickFiles();return}au.paused?au.play().catch(()=>{}):au.pause()}
-let wl=null;async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!on&&wl){await wl.release();wl=null}}catch(e){wl=null}}
+let wl=null;async function wake(on){try{window.webkit?.messageHandlers?.musichi?.postMessage({wake:!!on})}catch(e){}try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!on&&wl){await wl.release();wl=null}}catch(e){wl=null}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!au.paused)wake(true)});
 // quand l'app est fermée depuis le sélecteur d'apps : on coupe le son et on retire le lecteur de la Dynamic Island
 function shutdown(){try{[A,B].forEach(a=>{a.pause();a.removeAttribute('src');a.load()});if('mediaSession' in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(e){}}
