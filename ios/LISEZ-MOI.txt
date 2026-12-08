@@ -1,0 +1,18 @@
+Musichi pour iPhone — installation avec Xcode (gratuit)
+
+1. Ouvre Musichi.xcodeproj (double-clic) dans Xcode.
+2. Xcode › Réglages › Comptes : ajoute ton identifiant Apple.
+3. Dans la colonne de gauche, clique sur « Musichi » (icône bleue), onglet
+   « Signing & Capabilities », puis choisis ton nom dans « Team ».
+4. Branche ton iPhone au Mac avec un câble, déverrouille-le, et choisis-le
+   en haut de la fenêtre Xcode (à côté de « Musichi »).
+5. Clique sur le bouton ▶ (ou Cmd + R).
+6. Sur l'iPhone, la première fois :
+   - Réglages › Confidentialité et sécurité › Mode développeur : active-le
+     (l'iPhone redémarre).
+   - Réglages › Général › VPN et gestion de l'appareil : touche ton
+     identifiant Apple puis « Faire confiance ».
+7. Lance Musichi une première fois avec internet.
+
+Avec un compte Apple gratuit, l'app doit être réinstallée tous les 7 jours :
+rebranche l'iPhone et refais ▶ dans Xcode. Ta musique reste enregistrée.
